@@ -49,7 +49,7 @@ button:disabled{opacity:.35;cursor:not-allowed;transform:none}
 .note{font-size:11px;letter-spacing:.6px;color:#8a7ea2;margin-top:15px}
 .video-frame{width:min(100%,460px);margin:24px auto 0;padding:clamp(7px,1.5vw,11px);display:flex;justify-content:center;align-items:center;background:linear-gradient(145deg,#fffaff,#eee8ff);border:1px solid rgba(140,112,214,.30);box-shadow:0 18px 48px rgba(73,53,111,.16),0 0 0 5px rgba(255,255,255,.55);border-radius:22px;overflow:hidden;position:relative}
 .video-frame:before{content:'';position:absolute;inset:5px;border:1px solid rgba(198,156,85,.30);border-radius:16px;pointer-events:none;z-index:1}
-.video-frame video{display:block;width:auto;height:min(66svh,620px);max-width:100%;max-height:calc(100svh - 250px);aspect-ratio:9/16;object-fit:contain;object-position:center;border-radius:13px;background:#211a32;outline:none}
+.video-frame video{display:block;width:auto;height:min(40svh,360px);max-width:100%;max-height:40svh;aspect-ratio:9/16;object-fit:contain;object-position:center;border-radius:13px;background:#211a32;outline:none}
 .video-note{margin-top:16px}
 @media(min-width:900px){main{width:min(100% - 48px,900px)}.card{padding-left:clamp(38px,6vw,78px);padding-right:clamp(38px,6vw,78px)}}
 @media(max-width:560px){.video-frame{width:min(100%,360px);margin-top:18px;padding:6px;border-radius:17px}.video-frame:before{inset:4px;border-radius:12px}.video-frame video{height:min(58svh,520px);max-height:calc(100svh - 250px);border-radius:10px}}
@@ -109,6 +109,28 @@ button:disabled{opacity:.35;cursor:not-allowed;transform:none}
 body.ending #progress,body.ending .top-label{display:none}
 @media(max-width:560px){.final-video-frame{width:100%;margin-top:19px;padding:6px;border-radius:17px}.final-video-frame:before{inset:4px;border-radius:12px}.final-video-frame video{max-height:48svh;border-radius:10px}.response-panel{padding:19px 12px}.reaction-options{gap:8px}.reaction-btn{flex:1 1 100%;max-width:280px}}
 
+
+#birthday-video-page .video-continue{
+  display:flex !important;
+  visibility:visible !important;
+  width:min(100%,360px);
+  min-height:54px;
+  align-items:center;
+  justify-content:center;
+  margin:16px auto 4px;
+  position:relative;
+  z-index:4;
+}
+#birthday-video-page .video-continue:disabled{opacity:.58}
+#birthday-video-page .video-note[hidden]{display:none !important}
+.type-char{opacity:0;animation:typeCharacter .01s linear forwards}
+@keyframes typeCharacter{to{opacity:1}}
+@media(max-width:560px){
+  #birthday-video-page .video-frame{margin-top:12px}
+  #birthday-video-page .video-frame video{height:min(36svh,300px);max-height:36svh}
+  #birthday-video-page .video-continue{margin-top:12px;min-height:50px}
+}
+
 </style>
 </head>
 <body>
@@ -141,7 +163,7 @@ body.ending #progress,body.ending .top-label{display:none}
   <p class="note">Little words, but I hope you keep them close.</p><button class="next">Make a birthday wish</button>
 </div></div></section>
 
-<section class="page"><div class="card"><div class="inner">
+<section class="page" id="birthday-video-page"><div class="card"><div class="inner">
   <div class="kicker">A little birthday surprise</div><div class="script">A celebration for you</div><h2>A birthday surprise for you ♡</h2>
   <p class="lead">A special birthday moment, made a little more memorable just for you.</p>
   <div class="video-frame">
@@ -151,7 +173,7 @@ body.ending #progress,body.ending .top-label{display:none}
     </video>
   </div>
   <p id="video-note" class="note video-note">The video will play automatically. Continue unlocks when it finishes. ♡</p>
-  <button id="birthday-continue" class="next video-continue" type="button" disabled aria-disabled="true">Continue the celebration</button>
+  <button id="birthday-continue" class="next video-continue" type="button" disabled aria-disabled="true" style="display:flex;visibility:visible">Continue the celebration</button>
 </div></div></section>
 
 <section class="page"><div class="card"><div class="inner">
@@ -294,11 +316,50 @@ if (alreadyViewed && !isPreview) {
     });
   }
 
+  function typePageText(section) {
+    if (!section || section.dataset.typewriterReady === '1') return;
+    const walker = document.createTreeWalker(section, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        const parent = node.parentElement;
+        if (!parent || parent.closest('script,style,video,svg,.symbol,.type-char,[aria-hidden="true"],#letter')) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+
+    let blockIndex = 0;
+    nodes.forEach(node => {
+      const text = node.nodeValue;
+      const fragment = document.createDocumentFragment();
+      let charIndex = 0;
+      for (const character of Array.from(text)) {
+        if (/\s/.test(character)) {
+          fragment.appendChild(document.createTextNode(character));
+        } else {
+          const span = document.createElement('span');
+          span.className = 'type-char';
+          span.textContent = character;
+          span.style.animationDelay = `${Math.min(blockIndex * 75, 650) + Math.min(charIndex * 15, 1900)}ms`;
+          fragment.appendChild(span);
+          charIndex++;
+        }
+      }
+      node.parentNode.replaceChild(fragment, node);
+      blockIndex++;
+    });
+    section.dataset.typewriterReady = '1';
+  }
+
   function animatePageWords(section) {
+    typePageText(section);
     const targets = section.querySelectorAll('.kicker,.script,h1,h2,p,.ornament,.hero-flower,.grid,.reveal,.letter,.photo-frame,.video-frame,.final-video-frame,button');
     targets.forEach((element, index) => {
       element.classList.remove('word-join');
-      element.style.setProperty('--word-delay', `${Math.min(index * 55, 550)}ms`);
+      element.style.setProperty('--word-delay', `${Math.min(index * 45, 420)}ms`);
       void element.offsetWidth;
       element.classList.add('word-join');
     });
@@ -434,11 +495,17 @@ if (alreadyViewed && !isPreview) {
     enableVideoTapSound(birthdayVideo, videoNote, 'birthday');
     birthdayVideo.addEventListener('ended', () => {
       recordEvent('birthday-video-completed');
-      videoNote.textContent = 'The birthday video is complete. Your next surprise is unlocked! ♡';
+      // Keep the Continue button in the layout at all times; unlock it only on ended.
+      videoNote.hidden = true;
+      birthdayContinue.hidden = false;
+      birthdayContinue.style.display = 'flex';
+      birthdayContinue.style.visibility = 'visible';
       birthdayContinue.disabled = false;
-      birthdayContinue.setAttribute('aria-disabled', 'false');
+      birthdayContinue.removeAttribute('aria-disabled');
       birthdayContinue.classList.add('ready');
+      birthdayContinue.textContent = 'Continue the celebration ♡';
       petalBurst(24);
+      requestAnimationFrame(() => birthdayContinue.scrollIntoView({ behavior: 'smooth', block: 'center' }));
     });
   }
   if (lastVideo) {
