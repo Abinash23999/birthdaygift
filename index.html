@@ -132,10 +132,37 @@ body.ending #progress,body.ending .top-label,body.feedback-stage #progress{displ
 .rating-hint{font-size:11px;margin-top:15px;color:#9183aa}
 @media(max-width:560px){.reaction-options{grid-template-columns:1fr;max-width:320px}.reaction-btn{min-height:68px;flex-direction:row;justify-content:flex-start;padding:13px 18px}.reaction-btn .rating-score{flex:0 0 34px}}
 
+
+/* Final polish: remove the repeated top tagline, add subtle page details, and keep progress navigation at the bottom. */
+.top-label{display:none!important}
+#progress{bottom:max(12px,env(safe-area-inset-bottom));padding:11px 16px;gap:8px;box-shadow:0 8px 28px rgba(73,53,111,.12)}
+.card:after{content:"✧  ♡  ✧";position:absolute;right:22px;top:19px;color:rgba(198,156,85,.65);font-size:13px;letter-spacing:5px;pointer-events:none}
+.page .card{background-image:radial-gradient(circle at 8% 92%,rgba(200,184,244,.12),transparent 28%),radial-gradient(circle at 94% 8%,rgba(198,156,85,.10),transparent 24%)}
+.page .inner:after{content:"❦";display:block;margin:18px auto 0;color:rgba(140,112,214,.32);font-size:17px;line-height:1}
+#birthday-video-page .inner:after,#last-video-page .inner:after,#feedback-page .inner:after{display:none}
+@media(max-width:560px){
+  main{width:calc(100% - 12px);padding:16px 0 88px;min-height:100svh;align-items:flex-start}
+  .page{margin:auto}
+  .card{min-height:calc(100svh - 112px);padding:34px 18px;border-radius:12px 12px 24px 12px}
+  .card:after{right:17px;top:14px;font-size:11px}
+  #birthday-video-page .card{min-height:calc(100svh - 106px);padding:20px 12px 24px;justify-content:center}
+  #birthday-video-page .video-frame{width:min(100%,440px);margin:14px auto 0;padding:7px}
+  #birthday-video-page .video-frame video{height:min(56svh,520px);max-height:56svh;width:auto;max-width:100%;aspect-ratio:9/16;object-fit:contain}
+  #birthday-video-page .script{font-size:clamp(31px,8vw,43px)}
+  #birthday-video-page h2{font-size:clamp(27px,6vw,36px);margin:8px 0}
+  #birthday-video-page .lead{font-size:13px;line-height:1.65}
+  #birthday-video-page #birthday-continue{width:min(100%,400px);min-height:50px;margin-top:14px}
+  .final-video-frame{width:100%;max-width:440px;margin:16px auto 0}
+  .final-video-frame video{width:100%;max-height:56svh;object-fit:contain}
+}
+@media(max-height:650px) and (max-width:560px){
+  #birthday-video-page .video-frame video{height:48svh;max-height:48svh}
+  #birthday-video-page .card{min-height:auto}
+}
 </style>
 </head>
 <body>
-<canvas id="petals"></canvas><div id="live-orbs" aria-hidden="true"></div><div class="top-label">A SMALL SURPRISE, MADE WITH CARE ♡</div>
+<canvas id="petals"></canvas><div id="live-orbs" aria-hidden="true"></div>
 <main>
 <section class="page active"><div class="card"><div class="inner">
   <div class="kicker">A little envelope for you</div><div class="hero-flower">💌</div>
@@ -407,12 +434,13 @@ if (alreadyViewed && !isPreview) {
     recordEvent('auto-close-attempted', { reaction: chosenReaction });
     // A browser only permits window.close() for script-opened tabs. Always
     // follow it with a same-tab blank navigation so the birthday site disappears.
-    try { window.close(); } catch (error) { /* Browser may block closing a user-opened tab. */ }
-    try {
-      window.location.replace('about:blank');
-    } catch (error) {
-      document.documentElement.innerHTML = '<head><title>Thank you</title></head><body></body>';
-    }
+    // First try to close the tab. If the browser blocks script-closing this tab,
+    // replace the birthday website with a completely blank page as the fallback.
+    try { window.open('', '_self'); window.close(); } catch (error) { /* Browser may block closing a user-opened tab. */ }
+    window.setTimeout(() => {
+      try { window.location.replace('about:blank'); }
+      catch (error) { document.documentElement.innerHTML = '<head><title></title></head><body></body>'; }
+    }, 120);
   }
 
   progress();
