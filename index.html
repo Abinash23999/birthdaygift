@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4efff">
+<title>A Little Birthday Dream ✨</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&family=Parisienne&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f7f3ff;--ink:#302747;--muted:#776d8e;--rose:#8c70d6;--rose2:#c8b8f4;--wine:#49356f;--gold:#c69c55;--line:#e5dcf5;--white:#fffaff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{min-height:100svh;background:radial-gradient(ellipse at 8% 8%,#e8dcff 0,transparent 36%),radial-gradient(ellipse at 92% 88%,#dff4f3 0,transparent 38%),radial-gradient(ellipse at 55% 48%,#fff9ef 0,transparent 48%),var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+body:before{content:'';position:fixed;inset:-25%;z-index:0;pointer-events:none;background:linear-gradient(120deg,rgba(176,151,238,.10),rgba(154,220,216,.13),rgba(247,213,164,.10));background-size:220% 220%;animation:aurora 18s ease-in-out infinite alternate}
+@keyframes aurora{0%{background-position:0% 50%;transform:rotate(-4deg) scale(1)}100%{background-position:100% 50%;transform:rotate(4deg) scale(1.08)}}
+#petals{position:fixed;inset:0;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;width:min(100% - 28px,760px);margin:auto;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:36px 0 82px}
+.page{display:none;width:100%;animation:enter .7s cubic-bezier(.2,.8,.2,1) both}
+.page.active{display:block}
+@keyframes enter{from{opacity:0;transform:translateY(22px) scale(.985);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+.card{position:relative;overflow:hidden;text-align:center;padding:clamp(30px,7vw,68px) clamp(22px,7vw,70px);border:1px solid rgba(140,112,214,.24);border-radius:7px 7px 28px 7px;background:rgba(255,250,255,.88);box-shadow:0 25px 85px rgba(72,54,112,.13),inset 0 0 0 7px rgba(255,255,255,.76)}
+.card:before{content:"";position:absolute;inset:12px;border:1px solid rgba(198,156,85,.25);pointer-events:none}
+.inner{position:relative;z-index:1}
+.kicker{font-size:10px;letter-spacing:3.5px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:20px}
+h1,h2{font-family:'Playfair Display',serif;font-weight:500;line-height:1.08;color:var(--wine)}
+h1{font-size:clamp(43px,8vw,76px);margin:12px 0 20px}
+h2{font-size:clamp(34px,6vw,54px);margin:10px 0 18px}
+.script{font-family:'Parisienne',cursive;color:var(--rose);font-size:clamp(37px,7vw,57px);line-height:1.1}
+p{font-size:14px;line-height:1.95;color:var(--muted)}
+.lead{max-width:510px;margin:0 auto}
+.ornament{display:flex;align-items:center;justify-content:center;gap:12px;margin:24px auto;color:var(--gold);font-size:13px}
+.ornament:before,.ornament:after{content:"";height:1px;width:55px;background:linear-gradient(90deg,transparent,var(--gold))}
+.ornament:after{transform:rotate(180deg)}
+.hero-flower{font-size:58px;margin:5px 0 16px;display:inline-block;animation:sway 4s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(7deg)}}
+button{font:600 11px 'DM Sans',sans-serif;letter-spacing:1.5px;text-transform:uppercase;padding:15px 27px;min-width:165px;border:1px solid var(--rose);border-radius:40px;color:white;background:var(--rose);cursor:pointer;margin:24px 6px 0;transition:.2s;box-shadow:0 8px 22px rgba(91,68,151,.18)}
+button:hover{transform:translateY(-3px);background:var(--wine);border-color:var(--wine);box-shadow:0 12px 28px rgba(73,53,111,.22)}
+button:active{transform:scale(.98)}
+button.outline{background:transparent;color:var(--wine);box-shadow:none;border-color:var(--line)}
+button:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px auto 0;max-width:570px}
+.reveal{min-height:145px;margin:0;padding:20px 12px;border-radius:14px;border:1px solid var(--line);background:#fbf9ff;color:var(--wine);box-shadow:0 8px 25px rgba(73,53,111,.07);text-transform:none;letter-spacing:0;font-size:12px;line-height:1.7}
+.reveal .symbol{display:block;font-size:24px;margin-bottom:12px}
+.reveal .hidden-copy{display:none;font-weight:400}
+.reveal.open .front{display:none}
+.reveal.open .hidden-copy{display:block}
+.note{font-size:11px;letter-spacing:.6px;color:#8a7ea2;margin-top:15px}
+.video-frame{width:min(100%,460px);margin:24px auto 0;padding:clamp(7px,1.5vw,11px);display:flex;justify-content:center;align-items:center;background:linear-gradient(145deg,#fffaff,#eee8ff);border:1px solid rgba(140,112,214,.30);box-shadow:0 18px 48px rgba(73,53,111,.16),0 0 0 5px rgba(255,255,255,.55);border-radius:22px;overflow:hidden;position:relative}
+.video-frame:before{content:'';position:absolute;inset:5px;border:1px solid rgba(198,156,85,.30);border-radius:16px;pointer-events:none;z-index:1}
+.video-frame video{display:block;width:auto;height:min(34svh,300px);max-width:100%;max-height:34svh;aspect-ratio:9/16;object-fit:contain;object-position:center;border-radius:13px;background:#211a32;outline:none}
+.video-note{margin-top:16px}
+@media(min-width:900px){main{width:min(100% - 48px,900px)}.card{padding-left:clamp(38px,6vw,78px);padding-right:clamp(38px,6vw,78px)}}
+@media(max-width:560px){.video-frame{width:min(100%,360px);margin:12px auto 0;padding:6px;border-radius:17px}.video-frame:before{inset:4px;border-radius:12px}.video-frame video{height:min(30svh,230px);max-height:30svh;border-radius:10px}}
+#birthday-video-page .card{overflow:visible;padding-top:clamp(16px,2.5vh,26px);padding-bottom:clamp(16px,2.5vh,26px)}
+#birthday-video-page .inner{display:flex;flex-direction:column;align-items:center}
+#birthday-video-page .kicker{margin-bottom:8px}
+#birthday-video-page .script{font-size:clamp(28px,4.5vw,40px)}
+#birthday-video-page h2{font-size:clamp(25px,4.5vw,38px);margin:5px 0 7px}
+#birthday-video-page .lead{max-width:470px}
+#birthday-video-page .video-frame{margin:9px auto 0;width:min(100%,340px);flex:0 0 auto}
+#birthday-video-page .video-frame video{height:clamp(145px,27svh,245px);max-height:27svh;width:auto;max-width:100%;aspect-ratio:9/16;object-fit:contain}
+#birthday-video-page .video-note{display:none!important}
+#birthday-video-page #birthday-continue{display:flex!important;visibility:visible!important;opacity:.58;align-items:center;justify-content:center;flex:0 0 auto;width:min(100%,340px);min-height:52px;margin:12px auto 0;position:relative;z-index:20;pointer-events:none}
+#birthday-video-page #birthday-continue:not(:disabled){opacity:1;pointer-events:auto}
+#birthday-video-page #birthday-continue:disabled{cursor:not-allowed}
+@media(max-width:560px){#birthday-video-page .video-frame{width:min(100%,300px);padding:5px}#birthday-video-page .video-frame video{height:clamp(135px,24svh,205px);max-height:24svh}#birthday-video-page #birthday-continue{min-height:48px;margin-top:10px}}
+@media(max-height:620px){#birthday-video-page .card{padding-top:12px;padding-bottom:12px}#birthday-video-page .video-frame video{height:clamp(110px,20svh,155px);max-height:20svh}#birthday-video-page #birthday-continue{min-height:44px;margin-top:7px}}
+.photo-frame{max-width:470px;margin:24px auto 0;padding:10px;background:white;border:1px solid var(--line);box-shadow:0 15px 40px rgba(73,53,111,.10);transform:rotate(-.5deg)}
+.photo-frame img{width:100%;max-height:440px;object-fit:cover;display:block}
+.photo-placeholder{padding:65px 20px;background:linear-gradient(140deg,#eee7ff,#e7f7f4);font-size:44px}
+.photo-placeholder p{font-size:12px;margin-top:10px}
+.letter{max-width:520px;margin:24px auto 0;padding:28px 26px;border-left:2px solid var(--rose2);background:#fbf9ff;text-align:left}
+#letter{white-space:pre-wrap;font-size:14px;line-height:2.05;color:#5f5278;min-height:180px}
+.final-line{font-family:'Playfair Display',serif;color:var(--wine);font-size:clamp(30px,6vw,48px);line-height:1.2;margin:16px 0}
+.top-label{position:fixed;top:18px;right:22px;z-index:2;font-size:9px;letter-spacing:2px;color:#8574aa}
+.fall{position:fixed;top:-30px;z-index:4;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{0%{transform:translate3d(0,-3vh,0) rotate(0deg) scale(.8);opacity:0}12%{opacity:1}100%{transform:translate3d(35px,110vh,0) rotate(420deg) scale(1.1);opacity:0}}
+@media(max-width:560px){main{width:calc(100% - 20px);padding:28px 0 76px}.card{padding:34px 20px;border-radius:5px 5px 22px 5px}.card:before{inset:8px}.grid{grid-template-columns:1fr;max-width:310px}.reveal{min-height:90px}.top-label{font-size:8px}}
+
+.surprise-cta{position:relative;z-index:6;pointer-events:auto;touch-action:manipulation;background:linear-gradient(110deg,#8c70d6,#6d58b6);border-color:#8c70d6;box-shadow:0 12px 28px rgba(91,68,151,.20);animation:gentlePulse 2.8s ease-in-out infinite}
+.video-continue{transition:opacity .25s ease,transform .2s ease,box-shadow .25s ease}
+.video-continue:disabled{opacity:.48;filter:saturate(.55);box-shadow:none;background:#9789b5;border-color:#9789b5;color:#fff;cursor:not-allowed}
+.video-continue.ready{animation:gentlePulse 2.4s ease-in-out infinite}
+@keyframes gentlePulse{0%,100%{box-shadow:0 8px 22px rgba(91,68,151,.17)}50%{box-shadow:0 12px 34px rgba(91,68,151,.34),0 0 0 7px rgba(140,112,214,.08)}}
+
+
+/* Consistent moving text reveal on every page, not just the letter page. */
+.word-join{opacity:0;animation:wordJoin .72s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--word-delay,0ms)}
+@keyframes wordJoin{0%{opacity:0;transform:translate3d(0,18px,0) scale(.985);filter:blur(5px)}72%{opacity:1;transform:translate3d(0,-2px,0) scale(1.005);filter:blur(0)}100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}}
+.video-play-fallback{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;min-width:0;padding:15px 23px;border:1px solid rgba(255,255,255,.8);background:linear-gradient(110deg,#8c70d6,#6d58b6);box-shadow:0 12px 32px rgba(32,22,55,.35);white-space:nowrap}
+.video-play-fallback:hover{transform:translate(-50%,-53%)}
+.video-play-fallback[hidden]{display:none!important}
+.video-play-fallback:not([hidden]){display:block;pointer-events:auto}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+.final-video-frame{width:min(100%,760px);margin:26px auto 0;padding:clamp(7px,1.5vw,12px);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border-radius:24px;background:linear-gradient(135deg,#fffaff,#e9e0ff 48%,#dff7f1);border:1px solid rgba(140,112,214,.32);box-shadow:0 22px 60px rgba(59,42,92,.19),0 0 0 6px rgba(255,255,255,.52)}
+.final-video-frame:before{content:'';position:absolute;inset:5px;border:1px solid rgba(198,156,85,.34);border-radius:18px;pointer-events:none;z-index:1}
+.final-video-frame video{display:block;width:100%;height:auto;max-height:66svh;aspect-ratio:16/9;object-fit:contain;object-position:center;border-radius:15px;background:#171421;outline:none}
+.response-panel{display:none;max-width:650px;margin:24px auto 0;padding:22px 16px;border:1px solid rgba(140,112,214,.22);border-radius:20px;background:rgba(255,255,255,.68);animation:enter .65s ease both}
+.response-panel.visible{display:block}
+.response-panel h2{font-size:clamp(26px,5vw,38px);margin:7px 0 9px}
+.reaction-options{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}
+.reaction-btn{min-width:0;margin:0;padding:13px 18px;text-transform:none;letter-spacing:.2px;font-size:13px;background:#fffaff;color:var(--wine);border:1px solid var(--line);box-shadow:0 7px 20px rgba(73,53,111,.07)}
+.reaction-btn:hover{color:#fff}
+#live-orbs{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.live-heart{position:absolute;bottom:-35px;left:var(--x);font-size:var(--size);opacity:0;filter:drop-shadow(0 5px 8px rgba(140,112,214,.15));animation:heart-rise var(--duration) linear forwards}
+@keyframes heart-rise{0%{transform:translate3d(0,0,0) rotate(-12deg) scale(.7);opacity:0}12%{opacity:.65}80%{opacity:.48}100%{transform:translate3d(var(--drift),-115vh,0) rotate(22deg) scale(1.15);opacity:0}}
+#locked-screen,#end-screen{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:22px;text-align:center;background:radial-gradient(ellipse at 15% 15%,#e8dcff,transparent 42%),radial-gradient(ellipse at 85% 85%,#dff4f3,transparent 42%),#f7f3ff;color:var(--ink);font-family:'DM Sans',sans-serif}
+.locked-card{width:min(100%,520px);padding:clamp(32px,7vw,56px) 25px;border:1px solid rgba(140,112,214,.25);border-radius:28px;background:rgba(255,250,255,.92);box-shadow:0 25px 75px rgba(73,53,111,.15);animation:enter .7s ease both}
+.locked-card .lock-icon{font-size:56px;display:block;margin-bottom:18px;animation:giftFloat 3s ease-in-out infinite}
+.locked-card h1{font-size:clamp(32px,7vw,48px);margin:0 0 14px}
+.end-reaction{font-size:12px;color:#776d8e;margin-top:10px}
+body.ending .top-label{display:none}
+@media(max-width:560px){.final-video-frame{width:100%;margin-top:19px;padding:6px;border-radius:17px}.final-video-frame:before{inset:4px;border-radius:12px}.final-video-frame video{max-height:48svh;border-radius:10px}.response-panel{padding:19px 12px}.reaction-options{gap:8px}.reaction-btn{flex:1 1 100%;max-width:280px}}
+
+
+.video-note[hidden],#last-video-note[hidden]{display:none!important}
+.reaction-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px auto 0;max-width:620px}
+.reaction-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-height:124px;padding:17px 12px;border-radius:18px;text-transform:none;letter-spacing:0;font-size:14px;line-height:1.35;white-space:normal}
+.reaction-btn .rating-score{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-size:14px;font-weight:700;background:rgba(140,112,214,.12);color:var(--wine)}
+.reaction-btn .rating-copy{font-weight:600}
+.reaction-btn.rating-low{border-color:#e5c9c7;background:#fff7f5;color:#835c61}
+.reaction-btn.rating-mid{border-color:#ded3f3;background:#faf8ff;color:#65558a}
+.reaction-btn.rating-high{border-color:#c9e5dc;background:#f5fffb;color:#486f67}
+.reaction-btn:hover{color:#fff}
+.rating-hint{font-size:11px;margin-top:15px;color:#9183aa}
+.feedback-countdown{display:inline-block;margin:18px auto 0;padding:9px 15px;border:1px solid rgba(140,112,214,.22);border-radius:999px;background:rgba(248,245,255,.9);color:#65558a;font-size:12px;font-weight:600;letter-spacing:.15px;box-shadow:0 5px 16px rgba(73,53,111,.06)}
+@media(max-width:560px){.reaction-options{grid-template-columns:1fr;max-width:320px}.reaction-btn{min-height:68px;flex-direction:row;justify-content:flex-start;padding:13px 18px}.reaction-btn .rating-score{flex:0 0 34px}}
+
+
+/* Final polish: remove the repeated top tagline, add subtle page details, and keep progress navigation at the bottom. */
+.top-label{display:none!important}
+.card:after{content:"✧  ♡  ✧";position:absolute;right:22px;top:19px;color:rgba(198,156,85,.65);font-size:13px;letter-spacing:5px;pointer-events:none}
+.page .card{background-image:radial-gradient(circle at 8% 92%,rgba(200,184,244,.12),transparent 28%),radial-gradient(circle at 94% 8%,rgba(198,156,85,.10),transparent 24%)}
+.page .inner:after{content:"❦";display:block;margin:18px auto 0;color:rgba(140,112,214,.32);font-size:17px;line-height:1}
+#birthday-video-page .inner:after,#last-video-page .inner:after,#feedback-page .inner:after{display:none}
+@media(max-width:560px){
+  main{width:calc(100% - 12px);padding:16px 0 88px;min-height:100svh;align-items:flex-start}
+  .page{margin:auto}
+  .card{min-height:calc(100svh - 112px);padding:34px 18px;border-radius:12px 12px 24px 12px}
+  .card:after{right:17px;top:14px;font-size:11px}
+  #birthday-video-page .card{min-height:calc(100svh - 106px);padding:20px 12px 24px;justify-content:center}
+  #birthday-video-page .video-frame{width:min(100%,440px);margin:14px auto 0;padding:7px}
+  #birthday-video-page .video-frame video{height:min(56svh,520px);max-height:56svh;width:auto;max-width:100%;aspect-ratio:9/16;object-fit:contain}
+  #birthday-video-page .script{font-size:clamp(31px,8vw,43px)}
+  #birthday-video-page h2{font-size:clamp(27px,6vw,36px);margin:8px 0}
+  #birthday-video-page .lead{font-size:13px;line-height:1.65}
+  #birthday-video-page #birthday-continue{width:min(100%,400px);min-height:50px;margin-top:14px}
+  .final-video-frame{width:100%;max-width:440px;margin:16px auto 0}
+  .final-video-frame video{width:100%;max-height:56svh;object-fit:contain}
+}
+@media(max-height:650px) and (max-width:560px){
+  #birthday-video-page .video-frame video{height:48svh;max-height:48svh}
+  #birthday-video-page .card{min-height:auto}
+}
+</style>
+</head>
+<body>
+<canvas id="petals"></canvas><div id="live-orbs" aria-hidden="true"></div>
+<main>
+<section class="page active"><div class="card"><div class="inner">
+  <div class="kicker">A little envelope for you</div><div class="hero-flower">💌</div>
+  <div class="script">For someone lovely</div><h1 id="hello">A little something for you</h1>
+  <p class="lead">I wanted to give you more than a simple birthday message, so I made this little corner of the internet just for your day. No rush — enjoy every page. ♡</p>
+  <div class="ornament">✦</div><p style="font-size:10px;letter-spacing:2px;color:var(--gold)">A MOMENT THAT BELONGS TO YOU</p>
+  <p class="note" style="font-size:10px;margin:10px 0 0">This page records anonymous visit, page, video and feedback interactions for up to 30 days.</p>
+  <button class="next">Open your letter</button>
+</div></div></section>
+
+<section class="page"><div class="card"><div class="inner">
+  <div class="kicker">Today deserves a little sparkle</div><div class="hero-flower">🌷</div>
+  <div class="script">A day as lovely as you</div><h1>Happy Birthday!</h1>
+  <p class="lead">I hope today brings your favourite kind of happiness — the easy laughter, the warm hugs, the little surprises, and the feeling that you are celebrated exactly as you are.</p>
+  <div class="ornament">♡</div><p>You deserve a day that feels gentle, joyful and completely yours.</p>
+  <button class="next">There's more</button>
+</div></div></section>
+
+<section class="page"><div class="card"><div class="inner">
+  <div class="kicker">A few little reminders</div><div class="script">Things worth remembering</div><h2>What makes you, you</h2>
+  <p>Tap each note when you're ready. I hope at least one of these stays with you long after today.</p>
+  <div class="grid">
+    <button class="reveal" type="button"><span class="front"><span class="symbol">🌸</span>A gentle reminder</span><span class="hidden-copy">Your kindness matters more than you probably realise.</span></button>
+    <button class="reveal" type="button"><span class="front"><span class="symbol">✨</span>On your own path</span><span class="hidden-copy">You don't have to have everything figured out. Growing takes time.</span></button>
+    <button class="reveal" type="button"><span class="front"><span class="symbol">💗</span>Never forget</span><span class="hidden-copy">You deserve care, respect and happiness — every day, not just today.</span></button>
+  </div>
+  <p class="note">Little words, but I hope you keep them close.</p><button class="next">Make a birthday wish</button>
+</div></div></section>
+
+<section class="page" id="birthday-video-page"><div class="card"><div class="inner">
+  <div class="kicker">A little birthday surprise</div><div class="script">A celebration for you</div><h2>A birthday surprise for you ♡</h2>
+  <p class="lead">A special birthday moment, made a little more memorable just for you.</p>
+  <div class="video-frame">
+    <video id="birthday-video" playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate" disableRemotePlayback>
+      <source src="./birthday-surprise.mp4" type="video/mp4">
+      Your browser does not support video playback.
+    </video>
+  </div>
+  <p id="video-note" class="note video-note" hidden aria-hidden="true"></p>
+  <button id="birthday-continue" class="next video-continue" type="button" disabled aria-disabled="true">Continue the celebration</button>
+</div></div></section>
+
+<section class="page"><div class="card"><div class="inner">
+  <div class="kicker">A sweet little celebration</div><div class="hero-flower">🍰</div>
+  <div class="script">The first slice</div><h2>Is saved for you</h2>
+  <p class="lead">May this year give you more reasons to smile, more places that feel like home, more dreams turning real, and people who make life feel a little brighter.</p>
+  <div class="ornament">✦</div><p>Today, let yourself be celebrated. You deserve it.</p>
+  <button class="next">A memory, perhaps?</button>
+</div></div></section>
+
+<section class="page" id="memories"><div class="card"><div class="inner">
+  <div class="kicker">A page for the little moments</div><div class="script">A memory to keep</div><h2>Some moments feel special</h2>
+  <p class="lead">A photo can hold a whole story. Add a few favourite pictures here if you'd like this page to feel even more personal.</p>
+  <div class="photo-frame"><img id="memory-photo" alt="A favourite memory"><div id="photo-placeholder" class="photo-placeholder">📷<p>Your favourite photo can go here.</p></div></div>
+  <p id="photo-count" class="note"></p><button id="next-photo" class="outline">Next photo</button><button class="next">One last note</button>
+</div></div></section>
+
+<section class="page"><div class="card"><div class="inner">
+  <div class="kicker">A wish for your new chapter</div><div class="hero-flower">🎁</div>
+  <div class="script">If I could wish you anything</div><h2>It would be this</h2>
+  <div class="grid">
+    <button class="reveal" type="button"><span class="front"><span class="symbol">🌿</span>Peace</span><span class="hidden-copy">A calm heart, even when life gets busy.</span></button>
+    <button class="reveal" type="button"><span class="front"><span class="symbol">🌟</span>Courage</span><span class="hidden-copy">The confidence to go after everything you dream of.</span></button>
+    <button class="reveal" type="button"><span class="front"><span class="symbol">🌈</span>Joy</span><span class="hidden-copy">Small happy moments that find you when you least expect them.</span></button>
+  </div>
+  <button class="next">A note from me</button>
+</div></div></section>
+
+<section class="page"><div class="card"><div class="inner">
+  <div class="kicker">A note, written with care</div><div class="script">Dear birthday girl,</div><h2>Just a few words</h2>
+  <div class="letter"><p id="letter"></p></div>
+  <div class="ornament">♡</div><p style="font-size:12px">I hope this new year of life is kind to you.</p>
+  <button class="next">One final wish</button>
+</div></div></section>
+
+<section class="page"><div class="card"><div class="inner">
+  <div class="kicker">Before this little surprise ends</div><div class="hero-flower">🌙</div>
+  <div class="script">May the year ahead</div><h1 style="font-size:clamp(48px,9vw,82px)">Be Beautiful</h1>
+  <p class="lead">May you find reasons to laugh on ordinary days, strength on difficult ones, and people who remind you how wonderful life can be. Keep becoming the person you want to be. There's so much ahead of you.</p>
+  <div class="ornament">✦</div><div class="final-line">Happy Birthday, <span id="final-name">Beautiful</span> ♡</div>
+  <p>With warm wishes, today and always.</p>
+  <button id="surprise-open" class="surprise-cta">A little surprise for you ✨</button>
+</div></div></section>
+
+<section class="page" id="last-video-page"><div class="card"><div class="inner">
+  <div class="kicker">One last thing, from my heart</div><div class="script">A little something just for you</div><h2>MY QUEEN ♡</h2>
+  <p class="lead">Before this little birthday story ends, here's one more surprise. Enjoy every second. ✨</p>
+  <div class="final-video-frame">
+    <video id="last-video" playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate" disableRemotePlayback poster="">
+      <source src="./my-queen.mp4" type="video/mp4">
+      Your browser does not support video playback.
+    </video>
+    <button id="last-video-play" class="video-play-fallback" type="button" hidden>Tap to play MY QUEEN ♡</button>
+  </div>
+  <p id="last-video-note" class="note" hidden aria-hidden="true"></p>
+</div></div></section>
+
+<section class="page" id="feedback-page"><div class="card"><div class="inner">
+  <div id="response-panel" class="response-panel visible" aria-live="polite">
+    <div class="hero-flower">💜</div>
+    <div class="kicker">One last question</div>
+    <h2>How was your birthday surprise?</h2>
+    <p>Please choose one rating, from the lowest to the highest.</p>
+    <div class="reaction-options" id="reaction-options" aria-label="Rate the birthday surprise from worst to best">
+      <button class="reaction-btn rating-low" type="button" data-rating="1" data-reaction="1 — Not good 😕"><span class="rating-score">1</span><span class="rating-copy">Not good 😕</span></button>
+      <button class="reaction-btn rating-mid" type="button" data-rating="2" data-reaction="2 — It was nice 🙂"><span class="rating-score">2</span><span class="rating-copy">It was nice 🙂</span></button>
+      <button class="reaction-btn rating-high" type="button" data-rating="3" data-reaction="3 — Loved it 💜"><span class="rating-score">3</span><span class="rating-copy">Loved it 💜</span></button>
+    </div>
+    <p class="rating-hint">1 = Not good &nbsp; · &nbsp; 2 = Nice &nbsp; · &nbsp; 3 = Loved it</p>
+    <p id="feedback-countdown" class="feedback-countdown" role="status" aria-live="polite">You have 20 seconds to choose your feedback.</p>
+  </div>
+</div></div></section>
+
+</main>
+
+<script>
+// PERSONALISE THESE SETTINGS BEFORE SHARING.
+const NAME = "Beautiful";
+const LETTER = "I hope you know how special today is, and not just because it's your birthday. I hope this next chapter brings you closer to the things you've been quietly wishing for. I hope you keep finding reasons to laugh, keep believing in yourself on the uncertain days, and never feel that you need to be anyone other than who you are. Thank you for being you. May life surprise you in the loveliest ways. Happy Birthday. ♡";
+const PHOTOS = [];
+
+// A normal link is single-use per browser. Add ?preview=1 while testing to bypass the lock.
+// Events are queued locally until the Google Sheets connector loads, then sent to your private spreadsheet.
+const LOCK_KEY = "birthdayDreamViewed_v1";
+const PENDING_KEY = "birthdayAnalyticsPending_v1";
+const VISITOR_KEY = "birthdayAnalyticsVisitor_v2";
+const RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
+const isPreview = new URLSearchParams(window.location.search).has("preview");
+const $ = id => document.getElementById(id);
+const visitStartedAt = Date.now();
+const visitId = makeId();
+const visitorRecord = getAnonymousVisitorRecord();
+const visitorId = visitorRecord.id;
+const visitNumber = nextVisitNumber();
+let lastEventAt = visitStartedAt;
+let accumulatedActiveMs = 0;
+let activeSince = document.visibilityState === 'visible' ? visitStartedAt : null;
+let currentPageStartedAt = null;
+let currentPageActiveMs = 0;
+let currentPageActiveSince = null;
+let trackedPageNumber = 0;
+let trackedPageTitle = '';
+let sessionEndRecorded = false;
+
+function readStored(key, fallback) {
+  try { const value = localStorage.getItem(key); return value ? JSON.parse(value) : fallback; }
+  catch (error) { return fallback; }
+}
+function makeId() {
+  return globalThis.crypto?.randomUUID?.() || `evt_${Date.now().toString(36)}_${Math.random().toString(36).slice(2)}_${Math.random().toString(36).slice(2)}`;
+}
+function getAnonymousVisitorRecord() {
+  try {
+    const old = readStored(VISITOR_KEY, null);
+    if (old && typeof old.id === 'string' && old.createdAt && Date.now() - old.createdAt < RETENTION_MS) return old;
+    const fresh = { id: makeId(), createdAt: Date.now() };
+    localStorage.setItem(VISITOR_KEY, JSON.stringify(fresh));
+    return fresh;
+  } catch (error) { return { id: makeId(), createdAt: Date.now(), persistent: false }; }
+}
+function nextVisitNumber() {
+  try {
+    visitorRecord.visitCount = Math.max(0, Number(visitorRecord.visitCount) || 0) + 1;
+    localStorage.setItem(VISITOR_KEY, JSON.stringify(visitorRecord));
+    return visitorRecord.visitCount;
+  } catch (error) { return 1; }
+}
+function activeElapsedMs(now = Date.now()) {
+  return Math.max(0, accumulatedActiveMs + (activeSince === null ? 0 : now - activeSince));
+}
+function currentPageDurationMs(now = Date.now()) {
+  return currentPageStartedAt === null ? 0 : Math.max(0, now - currentPageStartedAt);
+}
+function currentPageActiveDurationMs(now = Date.now()) {
+  return Math.max(0, currentPageActiveMs + (currentPageActiveSince === null ? 0 : now - currentPageActiveSince));
+}
+function sourceDetails() {
+  const params = new URLSearchParams(window.location.search);
+  let referrerHost = 'direct';
+  try { if (document.referrer) referrerHost = new URL(document.referrer).hostname.slice(0, 120); } catch (error) {}
+  const cleanParam = name => (params.get(name) || '').replace(/[^a-zA-Z0-9 _.-]/g, '').slice(0, 80) || null;
+  return {
+    referrerHost,
+    campaignSource: cleanParam('utm_source'),
+    campaignMedium: cleanParam('utm_medium'),
+    campaignName: cleanParam('utm_campaign')
+  };
+}
+function queuePendingEvent(event) {
+  try {
+    const cutoff = Date.now() - RETENTION_MS;
+    const pending = readStored(PENDING_KEY, []).filter(item => Number(item.clientAt || Date.parse(item.at) || 0) >= cutoff);
+    if (!pending.some(item => item.id === event.id)) pending.push(event);
+    localStorage.setItem(PENDING_KEY, JSON.stringify(pending.slice(-500)));
+  } catch (error) { /* Analytics must never block the birthday experience. */ }
+}
+function recordEvent(eventName, detail = {}) {
+  const now = Date.now();
+  const enrichedDetail = { ...detail };
+  const event = {
+    id: makeId(),
+    event: eventName,
+    at: new Date(now).toISOString(),
+    clientAt: now,
+    visitorId,
+    visitId,
+    visitNumber,
+    sessionId: visitId,
+    elapsedMs: Math.max(0, now - visitStartedAt),
+    activeElapsedMs: activeElapsedMs(now),
+    sincePreviousEventMs: Math.max(0, now - lastEventAt),
+    detail: enrichedDetail
+  };
+  lastEventAt = now;
+  if (typeof window.birthdayAnalyticsTrack === 'function') {
+    return window.birthdayAnalyticsTrack(event).catch(error => { queuePendingEvent(event); return false; });
+  }
+  queuePendingEvent(event);
+  return Promise.resolve(false);
+}
+function startPageTiming(pageNumber, title) {
+  const now = Date.now();
+  trackedPageNumber = pageNumber;
+  trackedPageTitle = String(title || 'Birthday page').slice(0, 120);
+  currentPageStartedAt = now;
+  currentPageActiveMs = 0;
+  currentPageActiveSince = document.visibilityState === 'visible' ? now : null;
+}
+function finishPageTiming(reason = 'page-change') {
+  if (currentPageStartedAt === null) return null;
+  const now = Date.now();
+  if (currentPageActiveSince !== null) {
+    currentPageActiveMs += Math.max(0, now - currentPageActiveSince);
+    currentPageActiveSince = null;
+  }
+  const timing = {
+    page: trackedPageNumber,
+    title: trackedPageTitle,
+    durationMs: Math.max(0, now - currentPageStartedAt),
+    activeDurationMs: Math.max(0, currentPageActiveMs),
+    reason
+  };
+  recordEvent('page-duration', timing);
+  currentPageStartedAt = null;
+  currentPageActiveMs = 0;
+  return timing;
+}
+function finishSession(reason, outcome = 'left-early') {
+  if (sessionEndRecorded) return Promise.resolve(false);
+  sessionEndRecorded = true;
+  finishPageTiming(reason);
+  const now = Date.now();
+  if (activeSince !== null) {
+    accumulatedActiveMs += Math.max(0, now - activeSince);
+    activeSince = null;
+  }
+  return recordEvent('session-ended', {
+    reason,
+    outcome,
+    lastPage: trackedPageNumber || null,
+    totalElapsedMs: Math.max(0, now - visitStartedAt),
+    totalActiveMs: accumulatedActiveMs
+  });
+}
+
+let alreadyViewed = false;
+try { alreadyViewed = localStorage.getItem(LOCK_KEY) === "1"; } catch (error) { /* Storage may be disabled. */ }
+
+if (alreadyViewed && !isPreview) {
+  recordEvent('site-open', { preview: false, source: 'locked-screen', firstVisit: false, visitNumber, ...sourceDetails() });
+  recordEvent('locked-open-attempt', { source: 'locked-screen', visitNumber });
+  recordEvent('page-view', { page: 1, title: 'Locked screen' });
+  startPageTiming(1, 'Locked screen');
+  document.addEventListener('visibilitychange', () => {
+    const now = Date.now();
+    if (document.visibilityState === 'hidden') {
+      if (activeSince !== null) { accumulatedActiveMs += Math.max(0, now - activeSince); activeSince = null; }
+      if (currentPageActiveSince !== null) { currentPageActiveMs += Math.max(0, now - currentPageActiveSince); currentPageActiveSince = null; }
+      recordEvent('page-visibility', { state: 'hidden', page: 1, title: trackedPageTitle, timeOnPageMs: currentPageDurationMs(), activeTimeOnPageMs: currentPageActiveDurationMs() });
+    } else {
+      activeSince = now;
+      if (currentPageStartedAt !== null) currentPageActiveSince = now;
+      recordEvent('page-visibility', { state: 'visible', page: 1, title: trackedPageTitle, timeOnPageMs: currentPageDurationMs(), activeTimeOnPageMs: currentPageActiveDurationMs() });
+    }
+  });
+  const lockedHeartbeatTimer = window.setInterval(() => {
+    if (!document.hidden && !sessionEndRecorded) recordEvent('session-heartbeat', { page: 1, title: trackedPageTitle, totalElapsedMs: Date.now() - visitStartedAt, totalActiveMs: activeElapsedMs(), timeOnPageMs: currentPageDurationMs(), activeTimeOnPageMs: currentPageActiveDurationMs() });
+  }, 30000);
+  window.addEventListener('pagehide', () => {
+    finishSession('locked-screen-pagehide', 'locked-screen-viewed');
+    window.clearInterval(lockedHeartbeatTimer);
+  }, { once: true });
+  document.getElementById('petals')?.remove();
+  document.getElementById('live-orbs')?.remove();
+  document.querySelector('main')?.remove();
+  const lockedScreen = document.createElement('div');
+  lockedScreen.id = 'locked-screen';
+  lockedScreen.innerHTML = '<div class="locked-card"><span class="lock-icon">🔒</span><div class="kicker">A one-time birthday surprise</div><h1>This little moment has already been opened</h1><p>This surprise is now locked on this browser. Thank you for giving it a moment of your day. ♡</p></div>';
+  document.body.appendChild(lockedScreen);
+} else {
+  if (!isPreview) {
+    try { localStorage.setItem(LOCK_KEY, "1"); } catch (error) { /* A one-time lock needs browser storage. */ }
+  }
+  recordEvent("site-open", { preview: isPreview, source: 'landing', firstVisit: visitNumber === 1, visitNumber, ...sourceDetails() });
+  window.birthdayRecordEvent = recordEvent;
+  window.addEventListener('pagehide', () => {
+    if (!closingStarted) {
+      // Capture a final approximate video summary before the browser unloads.
+      // This is especially useful when the visitor leaves while a video is still playing.
+      if (birthdayVideo && (!birthdayVideo.paused || Number(birthdayVideo.dataset.playingSince || 0))) {
+        recordVideoSummary(birthdayVideo, 'Your birthday video', 'pagehide');
+      }
+      if (lastVideo && (!lastVideo.paused || Number(lastVideo.dataset.playingSince || 0))) {
+        recordVideoSummary(lastVideo, 'MY QUEEN', 'pagehide');
+      }
+      finishSession('pagehide', 'left-before-final-feedback');
+      window.clearInterval(heartbeatTimer);
+      recordEvent('visitor-left', { page: trackedPageNumber || null, source: 'pagehide', totalElapsedMs: Date.now() - visitStartedAt, totalActiveMs: activeElapsedMs() });
+    }
+  }, { once: true });
+  document.addEventListener('visibilitychange', () => {
+    const now = Date.now();
+    if (document.visibilityState === 'hidden') {
+      if (activeSince !== null) { accumulatedActiveMs += Math.max(0, now - activeSince); activeSince = null; }
+      if (currentPageActiveSince !== null) { currentPageActiveMs += Math.max(0, now - currentPageActiveSince); currentPageActiveSince = null; }
+      recordEvent('page-visibility', { state: 'hidden', page: trackedPageNumber || null, title: trackedPageTitle, timeOnPageMs: currentPageDurationMs(), activeTimeOnPageMs: currentPageActiveDurationMs() });
+    } else {
+      activeSince = now;
+      if (currentPageStartedAt !== null) currentPageActiveSince = now;
+      recordEvent('page-visibility', { state: 'visible', page: trackedPageNumber || null, title: trackedPageTitle, timeOnPageMs: currentPageDurationMs(), activeTimeOnPageMs: currentPageActiveDurationMs() });
+    }
+  });
+  const heartbeatTimer = window.setInterval(() => {
+    if (document.hidden || sessionEndRecorded) return;
+    const currentVideo = lastVideo && lastVideo.closest('.page')?.classList.contains('active')
+      ? lastVideo
+      : birthdayVideo && birthdayVideo.closest('.page')?.classList.contains('active') ? birthdayVideo : null;
+    const videoSnapshot = currentVideo ? {
+      source: currentVideo.id === 'last-video' ? 'MY QUEEN' : 'Your birthday video',
+      videoState: currentVideo.paused ? 'paused' : 'playing',
+      watchedMs: Math.round(getWatchedMs(currentVideo)),
+      playbackPositionSeconds: Number.isFinite(currentVideo.currentTime) ? Math.round(currentVideo.currentTime * 10) / 10 : 0,
+      videoDurationSeconds: Number.isFinite(currentVideo.duration) ? Math.round(currentVideo.duration * 10) / 10 : 0
+    } : {};
+    recordEvent('session-heartbeat', {
+      page: trackedPageNumber || null, title: trackedPageTitle,
+      totalElapsedMs: Date.now() - visitStartedAt, totalActiveMs: activeElapsedMs(),
+      timeOnPageMs: currentPageDurationMs(), activeTimeOnPageMs: currentPageActiveDurationMs(),
+      ...videoSnapshot
+    });
+  }, 30000);
+
+  $('hello').textContent = 'A little something for you, ' + NAME;
+  $('final-name').textContent = NAME;
+  const pages = [...document.querySelectorAll('.page')];
+  if (!PHOTOS.length) $('memories').remove();
+  const livePages = [...document.querySelectorAll('.page')];
+  const birthdayVideo = $('birthday-video');
+  const videoNote = $('video-note');
+  const lastVideo = $('last-video');
+  const lastVideoNote = $('last-video-note');
+  const lastVideoPlay = $('last-video-play');
+  const responsePanel = $('response-panel');
+  const feedbackPage = $('feedback-page');
+  const birthdayContinue = $('birthday-continue');
+  let page = -1, typing = null, photoIndex = 0;
+  let chosenReaction = "";
+  let feedbackCountdownInterval = null;
+  let closingStarted = false;
+
+  function animatePageWords(section) {
+    const targets = section.querySelectorAll('.kicker,.script,h1,h2,p,.ornament,.hero-flower,.grid,.reveal,.letter,.photo-frame,.video-frame,.final-video-frame,button');
+    targets.forEach((element, index) => {
+      element.classList.remove('word-join');
+      element.style.setProperty('--word-delay', `${Math.min(index * 55, 550)}ms`);
+      void element.offsetWidth;
+      element.classList.add('word-join');
+    });
+  }
+
+  function go(n) {
+    finishPageTiming('page-navigation');
+    page = Math.max(0, Math.min(n, livePages.length - 1));
+    livePages.forEach((section, i) => section.classList.toggle('active', i === page));
+    animatePageWords(livePages[page]);
+    const progress = $('progress');
+    if (progress) [...progress.children].forEach((dot, i) => dot.classList.toggle('active', i === page));
+    clearInterval(typing);
+    if (livePages[page].querySelector('#letter')) {
+      const chars = Array.from(LETTER); let i = 0; $('letter').textContent = '';
+      typing = setInterval(() => { $('letter').textContent += chars[i++]; if (i >= chars.length) clearInterval(typing); }, 28);
+    }
+    if (birthdayVideo) {
+      if (livePages[page].contains(birthdayVideo)) startBirthdayVideo();
+      else if (!birthdayVideo.paused) { birthdayVideo.pause(); birthdayVideo.dataset.started = '0'; }
+    }
+    if (lastVideo) {
+      if (livePages[page].contains(lastVideo)) startLastVideo();
+      else if (!lastVideo.paused) { lastVideo.pause(); lastVideo.dataset.started = '0'; }
+    }
+    const title = livePages[page].querySelector('h1,h2')?.textContent || 'Birthday page';
+    recordEvent('page-view', { page: page + 1, title });
+    startPageTiming(page + 1, title);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (page === livePages.length - 1) petalBurst(45);
+  }
+
+  async function startVideo(video, note, eventName, label) {
+    if (!video) return;
+    if (video.dataset.started === '1' && !video.paused) return;
+    video.dataset.started = 'pending';
+    if (video.readyState === 0 || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) video.load();
+
+    try {
+      // A direct CTA tap may allow sound. Try it first.
+      video.muted = false;
+      await video.play();
+      video.dataset.started = '1';
+      if (label === 'MY QUEEN' && lastVideoPlay) lastVideoPlay.hidden = true;
+      if (note) note.textContent = '';
+      recordEvent(eventName);
+    } catch (firstError) {
+      // If sound autoplay is blocked, retry silently; no extra sound button is shown.
+      try {
+        video.muted = true;
+        await video.play();
+        video.dataset.started = '1';
+        if (label === 'MY QUEEN' && lastVideoPlay) lastVideoPlay.hidden = true;
+        if (note) note.textContent = ''; 
+        recordEvent(eventName, { mutedFallback: true });
+      } catch (secondError) {
+        video.dataset.started = '0';
+        recordEvent(label === 'MY QUEEN' ? 'my-queen-video-playback-failed' : 'birthday-video-playback-failed', { source: label });
+        if (note) note.textContent = ''; 
+        if (label === 'MY QUEEN' && lastVideoPlay) lastVideoPlay.hidden = false;
+      }
+    }
+  }
+
+  function getWatchedMs(video) {
+    const saved = Number(video?.dataset?.watchedMs || 0);
+    const since = Number(video?.dataset?.playingSince || 0);
+    return Math.max(0, saved + (since ? Date.now() - since : 0));
+  }
+
+  function recordVideoSummary(video, label, reason) {
+    if (!video) return;
+    const duration = Number.isFinite(video.duration) ? video.duration : 0;
+    const position = Number.isFinite(video.currentTime) ? video.currentTime : 0;
+    const watchedMs = getWatchedMs(video);
+    video.dataset.watchedMs = String(Math.round(watchedMs));
+    video.dataset.playingSince = '';
+    recordEvent('video-playback-summary', {
+      source: label,
+      reason,
+      watchedMs: Math.round(watchedMs),
+      playbackPositionSeconds: Math.round(position * 10) / 10,
+      videoDurationSeconds: Math.round(duration * 10) / 10,
+      completionPercent: duration > 0 ? Math.min(100, Math.round(position / duration * 1000) / 10) : 0
+    });
+  }
+
+  function startBirthdayVideo() {
+    startVideo(birthdayVideo, videoNote, 'birthday-video-started', 'Your birthday video');
+  }
+
+  function startLastVideo() {
+    startVideo(lastVideo, lastVideoNote, 'my-queen-video-started', 'MY QUEEN');
+  }
+
+  function showEnding() {
+    if (feedbackPage.classList.contains('active')) return;
+    recordVideoSummary(lastVideo, 'MY QUEEN', 'completed');
+    recordEvent('my-queen-video-completed');
+    finishPageTiming('final-video-completed');
+    recordEvent('feedback-screen-shown', { source: 'final-video-completed' });
+    // Once MY QUEEN ends, remove its page entirely and show only the rating question.
+    lastVideo.pause();
+    livePages.forEach(section => section.classList.remove('active'));
+    feedbackPage.classList.add('active');
+    page = livePages.length;
+    document.body.classList.add('feedback-stage');
+    responsePanel.classList.add('visible');
+    recordEvent('page-view', { page: livePages.length + 1, title: 'Final feedback' });
+    startPageTiming(livePages.length + 1, 'Final feedback');
+    startFeedbackCountdown();
+    petalBurst(36);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function closeAfterRating(reason = 'feedback-selected', extraWrites = []) {
+    if (closingStarted) return;
+    closingStarted = true;
+    if (feedbackCountdownInterval) {
+      clearInterval(feedbackCountdownInterval);
+      feedbackCountdownInterval = null;
+    }
+    const feedbackTimeOnScreenMs = trackedPageTitle === 'Final feedback' ? currentPageDurationMs() : 0;
+    finishPageTiming(reason);
+    const totalElapsedMs = Math.max(0, Date.now() - visitStartedAt);
+    const totalActiveMs = activeElapsedMs();
+    const finalWrites = [
+      ...extraWrites,
+      recordEvent('site-close-attempted', { reason, reaction: chosenReaction || null, feedbackTimeOnScreenMs, totalElapsedMs, totalActiveMs }),
+      recordEvent('visitor-left', { page: trackedPageNumber || null, reason, source: 'close-flow', feedbackTimeOnScreenMs, totalElapsedMs, totalActiveMs }),
+      finishSession(reason, chosenReaction ? 'feedback-selected' : 'no-feedback-timeout')
+    ];
+    window.clearInterval(heartbeatTimer);
+
+    // Give the final feedback/timeout events a short chance to reach Firestore
+    // before the page attempts to close. If offline, the events stay queued locally.
+    Promise.race([
+      Promise.allSettled(finalWrites),
+      new Promise(resolve => window.setTimeout(resolve, 1100))
+    ]).finally(() => {
+      try { window.close(); } catch (error) { /* Browser may block closing this tab. */ }
+      window.setTimeout(() => {
+        try { window.location.replace('about:blank'); }
+        catch (error) {
+          try { document.open(); document.write('<!doctype html><html><head><title></title></head><body></body></html>'); document.close(); }
+          catch (fallbackError) { try { document.documentElement.replaceChildren(); document.title = ''; } catch (ignored) {} }
+        }
+      }, 250);
+    });
+  }
+
+  function startFeedbackCountdown() {
+    if (feedbackCountdownInterval || closingStarted) return;
+    const countdown = $('feedback-countdown');
+    const deadline = Date.now() + 20000;
+    const updateCountdown = () => {
+      const secondsLeft = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+      if (countdown) {
+        countdown.textContent = secondsLeft > 0
+          ? `Choose your feedback within ${secondsLeft} second${secondsLeft === 1 ? '' : 's'}.`
+          : 'Time is up. Closing the surprise…';
+      }
+      if (secondsLeft <= 0) {
+        clearInterval(feedbackCountdownInterval);
+        feedbackCountdownInterval = null;
+        closeAfterRating('20-second-timeout');
+      }
+    };
+    updateCountdown();
+    feedbackCountdownInterval = window.setInterval(updateCountdown, 200);
+  }
+
+  document.querySelectorAll('.next:not(#birthday-continue)').forEach(button => button.addEventListener('click', () => { recordEvent('next-button-click', { fromPage: page + 1, toPage: page + 2, timeOnPageMs: currentPageDurationMs(), activeTimeOnPageMs: currentPageActiveDurationMs() }); go(page + 1); }));
+  birthdayContinue.addEventListener('click', () => {
+    if (!birthdayContinue.disabled && page === livePages.indexOf(birthdayVideo.closest('.page'))) { recordEvent('next-button-click', { fromPage: page + 1, toPage: page + 2, source: 'birthday-video-continue', timeOnPageMs: currentPageDurationMs(), activeTimeOnPageMs: currentPageActiveDurationMs() }); go(page + 1); }
+  });
+  document.querySelectorAll('.reveal').forEach((button, index) => button.addEventListener('click', () => {
+    button.classList.toggle('open');
+    recordEvent('memory-card-toggled', { source: `memory-card-${index + 1}`, timeOnPageMs: currentPageDurationMs() });
+  }));
+
+  function enableVideoTapSound(video, note, label) {
+    video.addEventListener('click', async () => {
+      if (video.muted) {
+        video.muted = false;
+        if (note) note.textContent = ''; 
+      }
+      if (video.paused) {
+        video.dataset.started = '0';
+        await startVideo(video, note, label === 'MY QUEEN' ? 'my-queen-video-started' : 'birthday-video-started', label);
+      }
+    });
+    video.addEventListener('contextmenu', event => event.preventDefault());
+    video.addEventListener('pause', () => {
+      const since = Number(video.dataset.playingSince || 0);
+      if (since) {
+        const total = Number(video.dataset.watchedMs || 0) + Math.max(0, Date.now() - since);
+        video.dataset.watchedMs = String(Math.round(total));
+        video.dataset.playingSince = '';
+      }
+      if (video.currentTime > 0 && !video.ended && !closingStarted) {
+        recordEvent('video-paused', {
+          source: label,
+          watchedMs: Number(video.dataset.watchedMs || 0),
+          playbackPositionSeconds: Math.round((video.currentTime || 0) * 10) / 10,
+          videoDurationSeconds: Number.isFinite(video.duration) ? Math.round(video.duration * 10) / 10 : 0
+        });
+      }
+    });
+    video.addEventListener('playing', () => {
+      if (!video.dataset.playingSince) video.dataset.playingSince = String(Date.now());
+      if (label === 'MY QUEEN' && lastVideoPlay) lastVideoPlay.hidden = true;
+      if (note) note.textContent = '';
+    });
+    video.addEventListener('error', () => {
+      video.dataset.started = '0';
+      if (note) note.textContent = ''; 
+      if (label === 'MY QUEEN' && lastVideoPlay) lastVideoPlay.hidden = false;
+    });
+  }
+
+  if (birthdayVideo) {
+    enableVideoTapSound(birthdayVideo, videoNote, 'birthday');
+    birthdayVideo.addEventListener('ended', () => {
+      recordVideoSummary(birthdayVideo, 'Your birthday video', 'completed');
+      recordEvent('birthday-video-completed');
+      videoNote.textContent = '';
+      videoNote.hidden = true;
+      birthdayContinue.hidden = false;
+      birthdayContinue.style.display = 'flex';
+      birthdayContinue.style.visibility = 'visible';
+      birthdayContinue.disabled = false;
+      birthdayContinue.removeAttribute('aria-disabled');
+      birthdayContinue.classList.add('ready');
+      petalBurst(24);
+    });
+  }
+  if (lastVideo) {
+    enableVideoTapSound(lastVideo, lastVideoNote, 'MY QUEEN');
+    lastVideo.addEventListener('ended', showEnding);
+    if (lastVideoPlay) {
+      lastVideoPlay.addEventListener('click', () => {
+        lastVideo.dataset.started = '0';
+        lastVideo.muted = false;
+        lastVideoPlay.hidden = true;
+        startVideo(lastVideo, lastVideoNote, 'my-queen-video-started', 'MY QUEEN');
+      });
+    }
+  }
+
+  if (PHOTOS.length) {
+    $('photo-placeholder').style.display = 'none'; $('memory-photo').style.display = 'block';
+    function setPhoto() { $('memory-photo').src = PHOTOS[photoIndex]; $('photo-count').textContent = `A LITTLE GALLERY · ${photoIndex + 1} / ${PHOTOS.length}`; }
+    setPhoto();
+    $('next-photo').addEventListener('click', () => { photoIndex = (photoIndex + 1) % PHOTOS.length; setPhoto(); recordEvent('memory-photo-next', { photo: photoIndex + 1, timeOnPageMs: currentPageDurationMs() }); });
+  } else { $('memory-photo').style.display = 'none'; $('next-photo').style.display = 'none'; }
+
+  function petalBurst(amount) {
+    const symbols = ['✧', '♡', '🌸', '✨', '💜'];
+    for (let i = 0; i < amount; i++) {
+      const element = document.createElement('span'); element.className = 'fall'; element.textContent = symbols[i % symbols.length];
+      element.style.left = Math.random() * 100 + 'vw'; element.style.animationDuration = (3 + Math.random() * 3) + 's';
+      element.style.animationDelay = Math.random() + 's'; element.style.fontSize = (13 + Math.random() * 15) + 'px';
+      element.style.color = i % 2 ? '#8c70d6' : '#c69c55'; document.body.appendChild(element);
+      setTimeout(() => element.remove(), 7000);
+    }
+  }
+
+  // Final surprise CTA is bound by the isolated script after this main script.
+
+  document.querySelectorAll('.reaction-btn').forEach(button => button.addEventListener('click', () => {
+    if (chosenReaction) return;
+    chosenReaction = button.dataset.reaction || button.textContent.trim();
+    const rating = Number(button.dataset.rating || 0);
+    const reactionWrite = recordEvent('visitor-reaction', { rating, reaction: chosenReaction, feedbackTimeOnScreenMs: currentPageDurationMs(), totalElapsedMs: Date.now() - visitStartedAt, totalActiveMs: activeElapsedMs() });
+    document.querySelectorAll('.reaction-btn').forEach(option => { option.disabled = true; });
+    const countdown = $('feedback-countdown');
+    if (countdown) countdown.textContent = 'Thank you for your feedback. Closing now…';
+    closeAfterRating('feedback-selected', [reactionWrite]);
+  }));
+
+  // Lightweight live hearts complement the animated sparkle canvas.
+  const liveOrbs = $('live-orbs');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function spawnHeart() {
+    if (reduceMotion || !liveOrbs || document.hidden) return;
+    const heart = document.createElement('span'); heart.className = 'live-heart'; heart.textContent = ['♡', '✧', '💜', '✿'][Math.floor(Math.random() * 4)];
+    heart.style.setProperty('--x', Math.random() * 100 + 'vw'); heart.style.setProperty('--size', (12 + Math.random() * 17) + 'px');
+    heart.style.setProperty('--duration', (8 + Math.random() * 6) + 's'); heart.style.setProperty('--drift', (-40 + Math.random() * 80) + 'px');
+    liveOrbs.appendChild(heart); setTimeout(() => heart.remove(), 15000);
+  }
+  if (!reduceMotion) { spawnHeart(); setInterval(spawnHeart, 1700); }
+
+  const canvas = $('petals'), ctx = canvas.getContext('2d'); let sparkles = [], tick = 0, animationFrame = 0;
+  function resize() {
+    const ratio = Math.min(devicePixelRatio || 1, 2); canvas.width = innerWidth * ratio; canvas.height = innerHeight * ratio;
+    canvas.style.width = innerWidth + 'px'; canvas.style.height = innerHeight + 'px'; ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    sparkles = Array.from({ length: 65 }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: .4 + Math.random() * 1.3, p: Math.random() * 6 }));
+  }
+  function draw() {
+    if (reduceMotion) return;
+    tick++; ctx.clearRect(0, 0, innerWidth, innerHeight);
+    sparkles.forEach(sparkle => { ctx.fillStyle = `rgba(140,112,214,${.10 + .22 * Math.sin(tick / 38 + sparkle.p)})`; ctx.beginPath(); ctx.arc(sparkle.x, sparkle.y, sparkle.r, 0, Math.PI * 2); ctx.fill(); });
+    animationFrame = requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize', resize); resize(); draw(); go(0);
+}
+</script>
+
+<script>
+// Isolated final-surprise handler: direct tap -> show final page -> attempt video playback.
+(() => {
+  const button = document.getElementById('surprise-open');
+  const target = document.getElementById('last-video-page');
+  const video = document.getElementById('last-video');
+  const fallback = document.getElementById('last-video-play');
+  const note = document.getElementById('last-video-note');
+  if (!button || !target || !video) return;
+
+  let opening = false;
+  async function openFinalSurprise(event) {
+    if (event) { event.preventDefault(); event.stopPropagation(); }
+    if (opening) return;
+    opening = true;
+    button.disabled = true;
+    window.birthdayRecordEvent?.('final-surprise-opened', { source: 'surprise-button' });
+    button.textContent = 'Opening your surprise… ♡';
+
+    document.querySelectorAll('main .page').forEach(section => section.classList.remove('active'));
+    target.classList.add('active');
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    try {
+      video.pause();
+      video.currentTime = 0;
+      video.muted = false;
+      if (video.readyState === 0) video.load();
+      // play() is called directly in the user's click gesture for mobile/desktop policies.
+      await video.play();
+      if (fallback) fallback.hidden = true;
+      if (note) note.textContent = ''; 
+    } catch (error) {
+      // Autoplay may be blocked; offer a clear, working tap-to-play control.
+      video.muted = true;
+      try {
+        await video.play();
+        if (fallback) fallback.hidden = true;
+        if (note) note.textContent = ''; 
+      } catch (mutedError) {
+        if (fallback) fallback.hidden = false;
+        window.birthdayRecordEvent?.('my-queen-video-playback-failed', { source: 'final-surprise-open' });
+        if (note) note.textContent = ''; 
+      }
+    }
+    button.disabled = false;
+    button.textContent = 'A little surprise for you ✨';
+    opening = false;
+  }
+
+  button.addEventListener('click', openFinalSurprise, { passive: false });
+  button.addEventListener('touchend', event => {
+    // click is the primary activation; avoid synthesizing a second tap.
+  }, { passive: true });
+
+  if (fallback) {
+    fallback.addEventListener('click', async () => {
+      try {
+        video.muted = false;
+        await video.play();
+        fallback.hidden = true;
+        if (note) note.textContent = ''; 
+      } catch (error) {
+        if (note) note.textContent = ''; 
+      }
+    });
+  }
+})();
+</script>
+
+<script src="./google-sheets-analytics.js"></script>
+</body>
+</html>
