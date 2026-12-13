@@ -1,7 +1,7 @@
 /* Birthday Website -> Google Sheets advanced analytics connector. */
 (function () {
   "use strict";
-  const ENDPOINT = "https://script.google.com/macros/s/AKfycbx-q-fS0B03pldlQY5ywMfi5OWzFJMiJqSF1iRqTpTXu3iO0OKx78lx37MoKplMNHU/exec";
+  const ENDPOINT = "https://script.google.com/macros/s/AKfycbxzhbznuGWJa8pSctUJLAJrQjXCGJfYZ708KSxzVKsTMFvwLhHIrSXhpTusjmhAGQ/exec";
   const PENDING_KEY = "birthdayAnalyticsPending_v1";
   const RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
   const MAX_PENDING = 500;
